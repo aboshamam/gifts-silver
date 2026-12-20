@@ -118,14 +118,9 @@ html[lang='en'] .sample-bar { letter-spacing: 0.16em; text-transform: uppercase;
 
 /* ---------- header ---------- */
 .top { background: var(--green); color: var(--cream); }
-.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-block: 15px; }
 .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
 .brand-name { font-family: var(--display); font-size: 27px; font-weight: 700; line-height: 1; }
 .brand-line { font-size: 11px; color: rgba(245, 239, 228, 0.52); }
-.nav { display: none; gap: 22px; font-size: 13px; }
-.nav a { text-decoration: none; color: rgba(245, 239, 228, 0.72); }
-.nav a:hover { color: var(--cream); }
-.top-end { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .lang { display: inline-flex; border: 1px solid rgba(245, 239, 228, 0.32); border-radius: 999px; padding: 2px; }
 .lang button {
     min-width: 32px;
@@ -168,35 +163,9 @@ html[lang='en'] .sample-bar { letter-spacing: 0.16em; text-transform: uppercase;
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--green); color: var(--cream); }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
-.hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(8, 24, 20, 0.96) 0%, rgba(8, 24, 20, 0.7) 46%, rgba(8, 24, 20, 0.22) 100%);
-}
-.hero-in {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: clamp(520px, 84vh, 820px);
-    padding-block: 60px 44px;
-}
-.hero-label { margin-bottom: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--silver); }
-.hero h1 { font-size: clamp(44px, min(9vw, 13vh), 118px); line-height: 1.06; max-width: 20ch; }
-.hero h1 span { display: block; }
-.hero-lede { margin-top: 22px; max-width: 34em; font-size: 15.5px; line-height: 1.9; color: rgba(245, 239, 228, 0.78); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
 /* ---------- feature strip ---------- */
 .feats { background: var(--green-2); color: var(--cream); border-top: 1px solid var(--line-dark); }
-.feats-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.feat { padding: 20px 14px; border-inline-start: 1px solid var(--line-dark); }
-.feat:first-child { border-inline-start: 0; padding-inline-start: 0; }
-.feat b { display: block; font-family: var(--display); font-size: clamp(17px, 2.4vw, 24px); font-weight: 700; line-height: 1.2; }
-.feat span { display: block; margin-top: 6px; font-size: 11px; color: rgba(245, 239, 228, 0.55); }
 
 /* ---------- bands ---------- */
 .band { padding-block: clamp(56px, 9vw, 124px); }
@@ -329,10 +298,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
 /* ---------- closing ---------- */
 .closing { background: var(--silver); color: var(--green); padding-block: clamp(48px, 7vw, 88px); }
-.closing-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.closing h2 { font-size: clamp(28px, 4.4vw, 52px); color: var(--green); }
-.closing .btn-solid { background: var(--green); color: var(--cream); }
-.closing .btn-solid:hover { background: #1b4238; }
 
 /* ---------- footer ---------- */
 .foot { background: var(--green); color: var(--cream); padding-block: 28px 36px; }
@@ -347,15 +312,10 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
 /* ---------- wider ---------- */
 @media (max-width: 619px) {
-    .hero-cta { flex-direction: column; align-items: stretch; }
-    .hero-cta .btn { width: 100%; }
-    .feats-in { grid-template-columns: 1fr; }
-    .feat { border-inline-start: 0; border-top: 1px solid var(--line-dark); padding-inline: 0; }
     .feat:first-child { border-top: 0; }
 }
 
 @media (max-width: 479px) {
-    .top .btn-sm { display: none; }
     .brand-line { display: none; }
     .card-body { padding: 11px 11px 13px; }
     .card-body h3 { font-size: 17px; }
@@ -363,12 +323,9 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 }
 
 @media (min-width: 620px) {
-    .nav { display: flex; }
 }
 
 @media (min-width: 860px) {
-    .hero-in { padding-block: 94px 60px; }
-    .hero-lede { font-size: 17px; }
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .gifts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
     .order-in { grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); gap: 64px; align-items: start; }
@@ -381,61 +338,68 @@ html[lang='en'] .field input::placeholder { text-align: left; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* --- new wrapper: full-bleed photo, type small in a corner, no bar --- */
+.hero { position: relative; min-height: clamp(560px, 94vh, 940px); display: flex; flex-direction: column; background: var(--green); color: var(--cream); overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,30,25,.58) 0%, rgba(11,30,25,.10) 30%, rgba(11,30,25,.55) 100%); }
+.hero-bar { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 16px; padding-block: 20px; }
+.hero-bar .brand-name { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1; }
+.hero-bar .brand-line { display: block; margin-top: 5px; font-size: 10.5px; letter-spacing: .12em; color: rgba(245,239,228,.62); }
+.hero-bar-end { display: flex; align-items: center; gap: 16px; margin-inline-start: auto; }
+.hero-tel { font-size: 13px; color: rgba(245,239,228,.9); text-decoration: none; border-bottom: 1px solid rgba(245,239,228,.4); padding-bottom: 2px; }
+.hero-tel:hover { color: #fff; border-bottom-color: #fff; }
+.hero-said { position: relative; z-index: 2; margin-top: auto; margin-inline-start: auto; margin-inline-end: var(--pad); margin-bottom: clamp(22px, 4vw, 48px); max-width: min(34ch, 88%); background: rgba(245,239,228,.94); color: var(--green); padding: 18px 20px 20px; }
+.hero-said h1 { font-size: clamp(19px, 2.1vw, 25px); line-height: 1.35; font-weight: 700; }
+.hero-said p { margin-top: 8px; font-size: 13px; line-height: 1.75; color: #2b4a3f; }
+.hero-said a { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(14,38,32,.45); padding-bottom: 1px; }
+.hero-said a:hover { border-bottom-color: var(--green); }
+@media (max-width: 619px) { .hero-said { max-width: none; margin-inline: var(--pad); } .hero-bar-end { gap: 12px; } .hero-tel { font-size: 12px; } }
+
+/* --- section openings and the ending --- */
+.run { font-size: clamp(17px, 2vw, 21px); line-height: 1.65; max-width: 46rem; color: var(--green); }
+.h-sm { font-size: clamp(17px, 1.9vw, 21px); font-weight: 700; }
+.faq { max-width: 62rem; }
+.endnote { border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 56px); }
+.endnote .shell { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.endnote p { font-size: clamp(15px, 1.7vw, 19px); line-height: 1.6; max-width: 46ch; color: var(--green); }
+.endnote a { font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2vw, 22px); color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(14,38,32,.42); padding-bottom: 2px; }
+.endnote a:hover { border-bottom-color: var(--green); }
 </style>
 </head>
 <body>
 
 <p class="sample-bar" data-en="Design sample · fictional names, numbers and images">نموذج تصميم · أسماء وأرقام وعناوين وصور خيالية</p>
 
-<header class="top" id="top">
-  <div class="shell top-in">
-    <a class="brand" href="#top">
-      <span class="brand-name">نُور</span>
-      <span class="brand-line" data-en="Silver and gifts · Mohandessin">فضة وهدايا · المهندسين</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#shop" data-en="Shop">المتجر</a>
-      <a href="#gifts" data-en="Gifts">الهدايا</a>
-      <a href="#delivery" data-en="Delivery">التوصيل</a>
-      <a href="#questions" data-en="Questions">أسئلة</a>
-    </nav>
-    <div class="top-end">
-      <div class="lang" role="group" aria-label="اللغة">
-        <button type="button" data-lang="ar" aria-pressed="true">ع</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="btn btn-sm btn-solid" href="#order" data-en="Order">اطلب</a>
-    </div>
-  </div>
-</header>
 
 <main>
 
-  <section class="hero">
+    <section class="hero" id="top">
     <img class="hero-img" src="assets/hero.jpg" width="2000" height="3000" alt="خواتم فضة على حجر" data-en-alt="Silver rings on stone">
-    <div class="shell hero-in">
-      <p class="hero-label" data-en="Silver and gifts · Mohandessin">فضة وهدايا · المهندسين</p>
-      <h1><span data-en="A gift that stays">هدية تفضل</span><span data-en="open.">مفتوحة.</span></h1>
-      <p class="hero-lede" data-en="925 silver, the name engraved on the piece, gift wrapping, and delivery in 48 hours. Every price is written next to its piece, and the invoice carries the guarantee.">فضة 925، والاسم محفور على القطعة، وتغليف هدية، وتوصيل في 48 ساعة. كل سعر مكتوب جنب قطعته، والفاتورة معاها الضمان.</p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="#shop" data-en="See the shop">اتفرج على المتجر</a>
-        <a class="btn btn-line" href="#order" data-en="Order a piece">اطلب قطعة</a>
+    <div class="shell hero-bar">
+      <a class="brand" href="#top">
+        <span class="brand-name">نُور</span>
+        <span class="brand-line" data-en="Silver and gifts · Mohandessin">فضة وهدايا · المهندسين</span>
+      </a>
+      <div class="hero-bar-end">
+        <a class="hero-tel" href="tel:01110000000"><span dir="ltr" style="unicode-bidi:isolate">0111 000 0000</span></a>
+        <div class="lang" role="group" aria-label="اللغة">
+          <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
-  </section>
-
-  <section class="feats">
-    <div class="shell feats-in">
-      <div class="feat"><b data-en="48 hours">48 ساعة</b><span data-en="delivery to your door">توصيل لحد باب البيت</span></div>
-      <div class="feat"><b data-en="Engraving">نقش بالاسم</b><span data-en="free on any piece">مجانًا على أي قطعة</span></div>
-      <div class="feat"><b data-en="14 days">14 يوم</b><span data-en="exchange with the invoice">استبدال بالفاتورة</span></div>
+    <div class="hero-said">
+      <h1><span data-en="A gift that stays">هدية تفضل</span> <span data-en="open.">مفتوحة.</span></h1>
+      <p data-en="925 silver, the name engraved on the piece, gift wrapping, and delivery in 48 hours. Every price is written next to its piece.">فضة 925، والاسم محفور على القطعة، وتغليف هدية، وتوصيل في 48 ساعة. وكل سعر مكتوب جنب قطعته.</p>
+      <a href="#shop" data-en="Six pieces, every price written">ست قطع، وكل سعر مكتوب</a>
     </div>
   </section>
 
+  
   <section class="band" id="shop">
     <div class="shell">
-      <p class="label" data-en="Shop">المتجر</p>
-      <h2 data-en="Six pieces, each with its price on it">ست قطع، وكل واحدة بسعرها مكتوب</h2>
+      <p class="run" data-en="Six pieces on the shelf today, and the price is written on each one.">ست قطع على الرف النهاردة، والسعر مكتوب على كل واحدة.</p>
       <p class="sub" data-en="Prices in Egyptian pounds, all 925 silver. A piece that is not in the shop is made to order in ten days, with the same price.">الأسعار بالجنيه، والفضة كلها 925. القطعة اللي مش موجودة بنعملها بالطلب في 10 أيام، وبنفس السعر.</p>
 
       <div class="grid">
@@ -516,8 +480,7 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="band band-cream2" id="gifts">
     <div class="shell">
-      <p class="label" data-en="Gifts">الهدايا</p>
-      <h2 data-en="Three things we do with every gift">تلات حاجات بنعملها مع كل هدية</h2>
+      <h2 class="h-sm" data-en="Three things we do with every gift">تلات حاجات بنعملها مع كل هدية</h2>
       <div class="gifts">
         <article class="gift">
           <p class="gift-n">01</p>
@@ -543,7 +506,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="delivery" id="delivery">
     <div class="shell">
-      <p class="label" data-en="Delivery">التوصيل</p>
       <h2 data-en="Delivery and exchange, written down">التوصيل والاستبدال، مكتوبين</h2>
       <p class="sub" data-en="No surprises at the door. These are the rates and the times, and they are the same for everyone.">مفيش مفاجآت عند الباب. دي الأسعار والمواعيد، وهي نفسها لكل الناس.</p>
       <dl class="terms">
@@ -560,7 +522,6 @@ html[lang='en'] .field input::placeholder { text-align: left; }
   <section class="band" id="order">
     <div class="shell order-in">
       <div>
-        <p class="label" data-en="The shop">المحل</p>
         <h2 data-en="6 El-Louloua Street, Mohandessin">6 شارع اللؤلؤة، المهندسين</h2>
         <p class="sub" data-en="Ground floor, next to the pharmacy. There is a step at the door and no lift needed.">الدور الأرضي، جنب الصيدلية. فيه درجة واحدة عند الباب، ومش محتاج أسانسير.</p>
         <dl class="hours">
@@ -605,8 +566,7 @@ html[lang='en'] .field input::placeholder { text-align: left; }
 
   <section class="band band-cream2" id="questions">
     <div class="shell narrow">
-      <p class="label" data-en="Questions">أسئلة</p>
-      <h2 data-en="What people ask before ordering">اللي بيتسأل قبل الطلب</h2>
+      <h2 class="h-sm" data-en="What people ask before ordering">اللي بيتسأل قبل الطلب</h2>
       <div class="faq">
         <details class="q">
           <summary><span data-en="Does the silver darken?">الفضة بتسمر؟</span></summary>
@@ -628,10 +588,10 @@ html[lang='en'] .field input::placeholder { text-align: left; }
     </div>
   </section>
 
-  <section class="closing">
-    <div class="shell closing-in">
-      <h2 data-en="Stuck on the gift? Tell us who it is for and we will pick.">محتار في الهدية؟ قولنا لمين وإحنا نختار.</h2>
-      <a class="btn btn-solid" href="tel:01110000000" data-en="Call 0111 000 0000">اتصل <span dir="ltr" style="unicode-bidi:isolate">0111 000 0000</span></a>
+  <section class="endnote">
+    <div class="shell">
+      <p data-en="Stuck on the gift? Tell us who it is for, and we will pick two pieces and send you photos.">محتار في الهدية؟ قولنا لمين، وإحنا نختار قطعتين ونبعتلك صورهم.</p>
+      <a href="tel:01110000000"><span dir="ltr" style="unicode-bidi:isolate">0111 000 0000</span></a>
     </div>
   </section>
 
